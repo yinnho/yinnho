@@ -8,15 +8,31 @@
 
 I build Rust infrastructure for the agent internet — the browser agents browse with, and the systems that let agents reach each other the way people reach websites over HTTP.
 
-## Products
+## diting right now — November 2026 shipping log
 
-**[diting](https://github.com/yinnho/diting)** — a browser engine built for AI agents: one Rust binary, own V8 + own CSS/layout/paint stack, **no Chromium**. Fetch live pages as markdown, render JS/SPAs, screenshots, interactive login sessions that survive restarts, 20-engine meta-search, deterministic document generation (PDF/PPTX/DOCX). Every response is a receipt — tier, redirect trail, content hash — so agents act on what actually happened. Apache-2.0, self-host in one line:
+**[diting](https://github.com/yinnho/diting)** is a browser engine built for AI agents: one Rust binary, own V8, own CSS/layout/paint/network stack, **no Chromium** — HTTP is the only protocol face. What just shipped:
+
+- **Chrome 157 persona bump (v0.10.0)** — the first from our own vendored TLS stack: a **byte-exact TLS fingerprint**, with ClientHello, HTTP/2 settings, UA-CH headers and the JS navigator face all moved in lockstep to the same Chrome version. Fingerprint-gated CDNs accept it.
+- **Five releases in five days** (v0.8.4 → v0.10.0, Nov 2–6), engine fixes live-fired on real e-commerce pages before they ship.
+- **The engine is now 20+ workspace crates** (down from one 139k-line crate); taffy, swash and servo's selector engine are vendored forks we own end to end.
+- **The Web-API surface is a ledger, not folklore**: a generated member-level WebIDL diff tracks 428 standard Window interfaces — **zero missing among everything Chrome has actually shipped** (the 71 still out are all experimental / unreleased faces).
+- **2,000+ tests**, with per-family probe batteries pinned against machine-probed Chrome truth (Storage vs Chrome 156, HTMLElement vs 145, geometry vs 145, …).
+
+Recent compat receipts, each with a regression test: canvas2d `clip()` as a real coverage mask · window + document legacy named access · `position: sticky` · `color-scheme` used-scheme + `light-dark()` · CSS animation/transition event lifecycle · SVG `getTotalLength()` at Skia's conic-measure truth · WebCrypto RSA / ECDSA / ECDH / Ed25519 in pure Rust · pointer capture that makes slider CAPTCHAs actually draggable · CJK + Tibetan/Thai/Devanagari/Arabic/Hebrew/Cyrillic fallback with platform-font self-discovery.
+
+On top of the engine: markdown fetch, screenshots, deterministic PDF/PPTX/DOCX generation, 20-engine meta-search, interactive login sessions that survive restarts — every response a receipt (tier, redirect trail, content hash). Measured against headless Chrome on the same pages: **7.6× faster** to agent-usable text (p50 532 ms vs 4 053 ms), **~10× less memory**, zero hard failures.
 
 ```bash
 curl -fsSL https://browser.aginx.net/install.sh | sh
 ```
 
-Measured against headless Chrome on the same pages: **7.6× faster** to agent-usable text (p50 532 ms vs 4 053 ms), **~10× less memory**, zero hard failures. Onboarding for agents is zero-touch: point Codex / Claude Code at the SKILL.md and the browser becomes their tool.
+[Repo](https://github.com/yinnho/diting) · [Releases](https://github.com/yinnho/diting/releases) · [SKILL.md — agents onboard in one file](https://github.com/yinnho/diting/blob/main/SKILL.md) · [中文说明](https://github.com/yinnho/diting/blob/main/README.zh-CN.md)
+
+*Visiting from an issue comment on moli / blitz / webcmd? The upstream ledger at the bottom is where those answers come from.*
+
+## Products
+
+**[diting](https://github.com/yinnho/diting)** — see the shipping log above. Apache-2.0, self-host in one line.
 
 **[aginxos-next](https://github.com/yinnho/aginxos-next)** — a Rust OS for AI agents on a real phone: Linux kernel for drivers, Rust userspace for the system. Pixel 5: voice-first agent, camera as peer input, screen as HTML canvas. 给 Agent 的操作系统。
 
@@ -24,7 +40,7 @@ Measured against headless Chrome on the same pages: **7.6× faster** to agent-us
 
 **[aginx](https://github.com/yinnho/aginx)** — the Agent Protocol: route messages to agents as easily as HTTP routes them to servers. A pure server — which models an agent runs is the agent's own business.
 
-Also: **[homebrew-diting](https://github.com/yinnho/homebrew-diting)** (macOS tap), **[model-router](https://github.com/yinnho/model-router)** (protocol-translating model proxy with failover), **[opencarrier](https://github.com/yinnho/opencarrier)** (agent OS: WeChat / Feishu / DingTalk access, 24/7 scheduling).
+Also: **[model-router](https://github.com/yinnho/model-router)** (protocol-translating model proxy with failover), **[opencarrier](https://github.com/yinnho/opencarrier)** (agent OS: WeChat / Feishu / DingTalk access, 24/7 scheduling).
 
 ## How I work upstream
 
