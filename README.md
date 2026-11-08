@@ -14,6 +14,7 @@ I build Rust infrastructure for the agent internet — the browser agents browse
 
 - **Chrome 157 persona bump (v0.10.0)** — the first from our own vendored TLS stack: a **byte-exact TLS fingerprint**, with ClientHello, HTTP/2 settings, UA-CH headers and the JS navigator face all moved in lockstep to the same Chrome version. Fingerprint-gated CDNs accept it.
 - **Five releases in five days** (v0.8.4 → v0.10.0, Nov 2–6), engine fixes live-fired on real e-commerce pages before they ship.
+- **Spent a day driving the most popular Chrome-based agent browser** (47k★, real Chrome over CDP) on our benchmark pages and wrote the first-hand ledger: cold start **2.7 s vs 6.4 s**, one dependency instead of a second browser (it grabs your real Chrome or pulls a 549 MB Chrome for Testing), **2.0 GB vs 1.25 GB** after six pages — with the costs of no-Chromium stated plainly too. [WHY-NO-CHROMIUM.md](https://github.com/yinnho/diting/blob/main/WHY-NO-CHROMIUM.md)
 - **The engine is now 20+ workspace crates** (down from one 139k-line crate); taffy, swash and servo's selector engine are vendored forks we own end to end.
 - **The Web-API surface is a ledger, not folklore**: a generated member-level WebIDL diff tracks 428 standard Window interfaces — **zero missing among everything Chrome has actually shipped** (the 71 still out are all experimental / unreleased faces).
 - **2,000+ tests**, with per-family probe batteries pinned against machine-probed Chrome truth (Storage vs Chrome 156, HTMLElement vs 145, geometry vs 145, …).
