@@ -6,30 +6,22 @@
 
 </div>
 
-I build Rust infrastructure for the agent internet — the browser agents browse with, and the systems that let agents reach each other the way people reach websites over HTTP.
+I build Rust infrastructure for the agent internet — the information engine agents use to read the web, and the systems that let agents reach each other the way people reach websites over HTTP.
 
-## diting right now — November 2026 shipping log
+## diting right now — v0.13.2
 
-**[diting](https://github.com/yinnho/diting)** is a browser engine built for AI agents: one Rust binary, own V8, own CSS/layout/paint/network stack, **no Chromium** — HTTP is the only protocol face. What just shipped:
+**[diting](https://github.com/yinnho/diting)** is an information engine for AI agents: one Rust binary, own V8, own CSS/layout/paint/network stack, **no Chromium** — HTTP is the only protocol face. Latest release: [v0.13.2](https://github.com/yinnho/diting/releases/tag/v0.13.2).
 
-- **Chrome 157 persona bump (v0.10.0)** — the first from our own vendored TLS stack: a **byte-exact TLS fingerprint**, with ClientHello, HTTP/2 settings, UA-CH headers and the JS navigator face all moved in lockstep to the same Chrome version. Fingerprint-gated CDNs accept it.
-- **Five releases in five days** (v0.8.4 → v0.10.0, Nov 2–6), engine fixes live-fired on real e-commerce pages before they ship.
-- **Spent a day driving the most popular Chrome-based agent browser** (47k★, real Chrome over CDP) on our benchmark pages and wrote the first-hand ledger: cold start **2.7 s vs 6.4 s**, one dependency instead of a second browser (it grabs your real Chrome or pulls a 549 MB Chrome for Testing), **2.0 GB vs 1.25 GB** after six pages — with the costs of no-Chromium stated plainly too. [WHY-NO-CHROMIUM.md](https://github.com/yinnho/diting/blob/main/WHY-NO-CHROMIUM.md)
-- **The engine is now 20+ workspace crates** (down from one 139k-line crate); taffy, swash and servo's selector engine are vendored forks we own end to end.
-- **The Web-API surface is a ledger, not folklore**: a generated member-level WebIDL diff tracks 428 standard Window interfaces — **zero missing among everything Chrome has actually shipped** (the 71 still out are all experimental / unreleased faces).
-- **2,000+ tests**, with per-family probe batteries pinned against machine-probed Chrome truth (Storage vs Chrome 156, HTMLElement vs 145, geometry vs 145, …).
-
-Recent compat receipts, each with a regression test: canvas2d `clip()` as a real coverage mask · window + document legacy named access · `position: sticky` · `color-scheme` used-scheme + `light-dark()` · CSS animation/transition event lifecycle · SVG `getTotalLength()` at Skia's conic-measure truth · WebCrypto RSA / ECDSA / ECDH / Ed25519 in pure Rust · pointer capture that makes slider CAPTCHAs actually draggable · CJK + Tibetan/Thai/Devanagari/Arabic/Hebrew/Cyrillic fallback with platform-font self-discovery.
-
-On top of the engine: markdown fetch, screenshots, deterministic PDF/PPTX/DOCX generation, 20-engine meta-search, interactive login sessions that survive restarts — every response a receipt (tier, redirect trail, content hash). Measured against headless Chrome on the same pages: **7.6× faster** to agent-usable text (p50 532 ms vs 4 053 ms), **~10× less memory**, zero hard failures.
+- **Single binary**: Eyes (`/fetch`, 21 native search engines, `/v1/scrape`), Hands (`/session/*`, `/accounts`, `/flow/run`, net-watch), and Mouth (`/render`, `/render_markdown`, `/pdf`, `/video`) stay inside the `diting` binary.
+- **Session net-watch**: script-initiated `fetch()` and `XMLHttpRequest` events keep retained response bodies and redirected `final_url` values. Flow documents with top-level `net_watch` arm before the first step.
+- **Plugin Protocol v1**: route overrides need explicit `"override": true`, `/engines` stays reserved, and `min_diting_version` is checked.
+- **Native WebMCP**, enabled by default, including `document.modelContext`, declarative HTML form tools, and the CDP `WebMCP` domain.
 
 ```bash
 curl -fsSL https://browser.aginx.net/install.sh | sh
 ```
 
-[Repo](https://github.com/yinnho/diting) · [Releases](https://github.com/yinnho/diting/releases) · [SKILL.md — agents onboard in one file](https://github.com/yinnho/diting/blob/main/SKILL.md) · [中文说明](https://github.com/yinnho/diting/blob/main/README.zh-CN.md)
-
-*Visiting from an issue comment on moli / blitz / webcmd? The upstream ledger at the bottom is where those answers come from.*
+[Repo](https://github.com/yinnho/diting) · [Releases](https://github.com/yinnho/diting/releases) · [Discussions](https://github.com/yinnho/diting/discussions) · [SKILL.md — agents onboard in one file](https://github.com/yinnho/diting/blob/main/SKILL.md) · [中文说明](https://github.com/yinnho/diting/blob/main/README.zh-CN.md)
 
 ## Products
 
