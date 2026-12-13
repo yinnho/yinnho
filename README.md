@@ -10,7 +10,7 @@ I build Rust infrastructure for the agent internet — the information engine ag
 
 ## diting right now — v0.14.0
 
-**[diting](https://github.com/yinnho/diting)** is an information engine for AI agents: one Rust binary, own V8, own CSS/layout/paint/network stack, **no Chromium** — HTTP is the only protocol face. Latest release: [v0.14.0](https://github.com/yinnho/diting/releases/tag/v0.14.0).
+**[diting](https://github.com/yinnho/diting)** is an information engine for AI agents: one Rust binary, own V8, own CSS/layout/paint/network stack, **no Chromium**. HTTP and CDP are current protocol faces, and native WebMCP is enabled by default. Latest release: [v0.14.0](https://github.com/yinnho/diting/releases/tag/v0.14.0).
 
 - **Single binary**: Eyes (`/fetch`, 21 native search engines, `/v1/scrape`), Hands (`/session/*`, `/accounts`, `/flow/run`, net-watch), and Mouth (`/render`, `/render_markdown`, `/pdf`, `/video`) stay inside the `diting` binary.
 - **Session net-watch**: script-initiated `fetch()` and `XMLHttpRequest` events keep retained response bodies and redirected `final_url` values. Flow documents with top-level `net_watch` arm before the first step.
