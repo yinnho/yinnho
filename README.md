@@ -8,23 +8,25 @@
 
 I build Rust infrastructure for the agent internet — the information engine agents use to read the web, and the systems that let agents reach each other the way people reach websites over HTTP.
 
-## diting right now — v0.15.0
+## diting right now — v0.16.0
 
-**[diting](https://github.com/yinnho/diting)** is a local, single-binary Rust + V8 **information engine for AI agents** — own V8, own HTTP/TLS/CSS/layout/CPU-paint stack, **zero Chromium**. HTTP and CDP (Playwright `connectOverCDP`, including `browser.new_context()`) share port `8089`, with native WebMCP enabled by default. Latest release: **[v0.15.0](https://github.com/yinnho/diting/releases/tag/v0.15.0)** (5-platform prebuilt binaries).
+**[diting](https://github.com/yinnho/diting)** is a self-hosted **Firecrawl & Playwright alternative in one Rust + V8 binary** — own V8, own HTTP/TLS/CSS/layout/CPU-paint/crypto stack, **zero Chromium, zero Docker, zero Node.js**. HTTP, Firecrawl v1/v2, CDP (Playwright `connectOverCDP`, including `browser.new_context()`), and native WebMCP share port `8089`, plus a built-in 15-tool MCP stdio server (`diting mcp`). Latest release: **[v0.16.0](https://github.com/yinnho/diting/releases/tag/v0.16.0)** (5-platform binaries + Homebrew tap + official MCP Registry `io.github.yinnho/diting`).
 
-- **Multi-Isolate preemptible Web Workers**: lazy dedicated OS thread + snapshot-restored `v8::Isolate` per `new Worker(...)`, `<= 5 ms` preemptive `terminate()` with atomic queue drop, zero worker threads on non-Worker pages (**23.38 MB** cold `/health` RSS, **0.00%** idle CPU).
-- **Official upstream WPT Tier-A 47-suite core pack (`@ 006e026e82`, `10,167` executable testharness cases)**: **7,359 / 10,167 (72.38%, +2,897 vs baseline)** and **1,429,688 / 1,462,366 subtests (97.77%)** in a single unadjusted run (non-`encoding` 46 suites: **6,079 / 8,855 = 68.65%**; curated 47-suite subset, not full WPT). Interactive scorecard: [diting.aginx.net/wpt.html](https://diting.aginx.net/wpt.html).
-- **18-suite Chrome 157 ceiling & CDP parity**: **867 / 870 (99.66%)** on the 18-suite upstream baseline (100% of Chrome 157's ceiling), **`moli-wpt-compat` 1,281 / 1,311 (97.71%)** at 60s, and **62 / 62 (100%)** runnable CDP smoke groups passing.
-- **Agent context efficiency & native WebMCP**: reproducible 10-task E2E suite cuts LLM context tokens by **-92.0%** (`1,517` vs `18,907`), and native WebMCP (`<form toolname>` + `document.modelContext` + MCP stdio bridge) cuts a 2-stage workflow by **-86.8%** (`470` vs `3,551` tokens).
-- **65 rounds of engine-wide security hardening** across V8/WebIDL, DOM/CSS/layout/XPath, `v8::Private` internal flag sealing, SSRF/origin/CSP3/Trusted Types isolation, and document/video authoring parsers.
+- **Official upstream WPT Tier-A 47-suite core pack (`@ 006e026e82`, `10,167` executable testharness cases)**: **8,256 / 10,167 (81.20%, +897 vs. v0.15.0 / +3,794 vs. baseline)** and **1,449,414 / 1,465,330 subtests (98.91%)** in a single unadjusted run (non-`encoding` 46 suites: **6,962 / 8,855 = 78.62%**; curated 47-suite subset, not full WPT). Interactive scorecard: [diting.aginx.net/wpt.html](https://diting.aginx.net/wpt.html).
+- **100% pure-Rust `WebCryptoAPI` (`338 / 338`, `70,992 / 70,992` subtests)** + **RFC 8441 HTTP/2 WebSockets**: SHA-3/SHAKE/KMAC, ChaCha20-Poly1305, AES-OCB, Argon2, FIPS 203 ML-KEM, and FIPS 204 ML-DSA in 3,308 lines of pure Rust (zero new external crypto crates), plus H2 Extended CONNECT (`websockets` +148 cases).
+- **Drop-in Firecrawl v1/v2 & token-saving extraction**: self-hosted `/v1/scrape`, `/v1/search` (21 native engines), `/v1/map` (+ `/v2/*` aliases); `/fetch` adds citation-mode Markdown (`[text][1]`), heading-aware RAG `chunks`, structured HTML `tables` JSON, and `exclude_selectors`.
+- **Built-in 15-tool MCP stdio (`diting mcp`), native WebMCP & multi-Isolate Workers**: zero-Node.js MCP server, **-92.0%** LLM context tokens (`1,517` vs. `18,907`) in our reproducible 10-task agent benchmark, **-86.8%** via native WebMCP, **~25 MB** cold RSS, **0.00%** idle CPU, `<= 5 ms` preemptive Worker `terminate()`.
 
 ```bash
 brew install yinnho/tap/diting
 # or:
 curl -fsSL https://diting.aginx.net/install.sh -o install.sh && sh install.sh
+DITING_BIND=127.0.0.1:8089 diting   # HTTP · CDP · Firecrawl v1/v2 · WebMCP
+diting mcp                          # 15-tool MCP stdio (zero Node.js)
 ```
 
-[Repo](https://github.com/yinnho/diting) · [Homepage](https://diting.aginx.net/) · [WPT Scorecard](https://diting.aginx.net/wpt.html) · [Wiki](https://github.com/yinnho/diting/wiki) · [Releases](https://github.com/yinnho/diting/releases/tag/v0.15.0) · [SKILL.md](https://github.com/yinnho/diting/blob/main/SKILL.md) · [中文说明](https://github.com/yinnho/diting/blob/main/README.zh-CN.md)
+[Repo](https://github.com/yinnho/diting) · [Homepage](https://diting.aginx.net/) · [WPT Scorecard](https://diting.aginx.net/wpt.html) · [v0.16.0 Deep Dive](https://diting.aginx.net/blog/v0160-en.html) · [Wiki](https://github.com/yinnho/diting/wiki) · [Releases](https://github.com/yinnho/diting/releases/tag/v0.16.0) · [SKILL.md](https://github.com/yinnho/diting/blob/main/SKILL.md) · [中文说明](https://github.com/yinnho/diting/blob/main/README.zh-CN.md)
+
 ## Products
 
 **[diting](https://github.com/yinnho/diting)** — see the shipping log above. Apache-2.0, self-host in one line.
